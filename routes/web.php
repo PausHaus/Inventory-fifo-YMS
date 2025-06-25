@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DivisiController;
+use App\Http\Controllers\PegawaiController;
+use App\Models\Pegawai;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [AuthController::class, 'showLoginForm'])->name('login')->middleware('guest');
@@ -13,4 +15,5 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard',[DashboardController::class,'index']);
     
     Route::resource('divisi', DivisiController::class);
+    Route::resource('pegawai', PegawaiController::class);
 });

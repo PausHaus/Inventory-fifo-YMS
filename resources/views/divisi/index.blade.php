@@ -58,10 +58,19 @@
                                             <button class="btn btn-warning btn-sm" data-bs-toggle="modal"
                                                 data-bs-target="#modalEdit{{ $item->id }}">Edit</button>
 
-                                            <form action="{{ route('divisi.destroy', $item->id) }}" method="POST"
-                                                style="display:inline-block" onsubmit="return confirm('Hapus divisi ini?')">
-                                                @csrf @method('DELETE')
-                                                <button class="btn btn-danger btn-sm">Hapus</button>
+                                            <!-- Tombol Hapus -->
+                                            <button class="btn btn-danger btn-sm btn-delete" 
+                                                data-id="{{ $item->id }}" 
+                                                data-nama="{{ $item->nama_divisi }}">
+                                                Hapus
+                                            </button>
+
+                                            <!-- Form Hapus (disembunyikan) -->
+                                            <form id="form-delete-{{ $item->id }}" 
+                                                action="{{ route('divisi.destroy', $item->id) }}" 
+                                                method="POST" style="display: none;">
+                                                @csrf
+                                                @method('DELETE')
                                             </form>
                                         </td>
                                     </tr>
@@ -111,4 +120,27 @@
     });
 </script>
 @endif
+
+<script>
+    document.querySelectorAll('.btn-delete').forEach(button => {
+        button.addEventListener('click', function () {
+            const id = this.dataset.id;
+            const nama = this.dataset.nama;
+
+            Swal.fire({
+                title: 'Yakin hapus divisi ini?',
+                text: `Divisi: ${nama}`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Ya, hapus',
+                cancelButtonText: 'Batal',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('form-delete-' + id).submit();
+                }
+            });
+        });
+    });
+</script>
 @endsection
