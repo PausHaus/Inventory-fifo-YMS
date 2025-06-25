@@ -50,7 +50,7 @@
 					</div>
 				</div>
 				<!--end breadcrumb-->
-				<h6 class="mb-0 text-uppercase">Data Divisi</h6>
+				<h6 class="mb-0 text-uppercase">Data Pegawai</h6>
                 <hr>
 				<div class="card">
 					<div class="card-body">
