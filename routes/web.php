@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BarangController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\PegawaiController;
@@ -16,4 +17,5 @@ Route::middleware(['auth'])->group(function () {
     
     Route::resource('divisi', DivisiController::class);
     Route::resource('pegawai', PegawaiController::class);
+    Route::resource('barang', BarangController::class);
 });
