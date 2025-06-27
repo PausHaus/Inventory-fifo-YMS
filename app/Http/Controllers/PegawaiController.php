@@ -65,6 +65,7 @@ class PegawaiController extends Controller
         // Update user
         $user->name = $request->nama;
         $user->username = $request->username;
+        $user->email = $request->email;
         if ($request->filled('password')) {
             $user->password = bcrypt($request->password);
         }

@@ -14,7 +14,7 @@
 						</nav>
 					</div>
 					<div class="ms-auto">
-						<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah Pegawai</button>
+						<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah</button>
 
                         <!-- Modal Tambah -->
                         <div class="modal fade" id="modalTambah" tabindex="-1">
@@ -27,12 +27,42 @@
                                             <button class="btn-close" data-bs-dismiss="modal"></button>
                                         </div>
                                         <div class="modal-body">
-                                            <input type="text" name="kode" placeholder="Kode" class="form-control mb-2" required>
-                                            <input type="text" name="nama" placeholder="Nama" class="form-control mb-2" required>
-                                            <input type="number" name="stok" placeholder="Stok" class="form-control mb-2" required>
-                                            <input type="text" name="satuan" placeholder="Satuan" class="form-control mb-2" required>
-                                            <textarea name="keterangan" placeholder="Keterangan" class="form-control mb-2"></textarea>
-                                            <input type="file" name="foto" class="form-control mb-2">
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Kode</label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" name="kode" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Nama</label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" name="nama" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Stok</label>
+                                                <div class="col-sm-9">
+                                                    <input type="number" name="stok" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Satuan</label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" name="satuan" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Keterangan</label>
+                                                <div class="col-sm-9">
+                                                    <textarea name="keterangan" class="form-control mb-2"></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Foto</label>
+                                                <div class="col-sm-9">
+                                                    <input type="file" name="foto" class="form-control" required>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="modal-footer">
                                             <button class="btn btn-primary">Tambah</button>
@@ -94,15 +124,45 @@
                                                                 <button class="btn-close" data-bs-dismiss="modal"></button>
                                                             </div>
                                                             <div class="modal-body">
-                                                                <input type="text" name="kode" value="{{ $b->kode }}" class="form-control mb-2" required>
-                                                                <input type="text" name="nama" value="{{ $b->nama }}" class="form-control mb-2" required>
-                                                                <input type="number" name="stok" value="{{ $b->stok }}" class="form-control mb-2" required>
-                                                                <input type="text" name="satuan" value="{{ $b->satuan }}" class="form-control mb-2" required>
-                                                                <textarea name="keterangan" class="form-control mb-2">{{ $b->keterangan }}</textarea>
-                                                                <input type="file" name="foto" class="form-control mb-2">
-                                                                @if($b->foto)
-                                                                    <img src="{{ asset('storage/' . $b->foto) }}" width="80">
-                                                                @endif
+                                                                <div class="row mb-3">
+                                                                    <label class="col-sm-3 col-form-label">Kode</label>
+                                                                    <div class="col-sm-9">
+                                                                        <input type="text" name="kode" class="form-control" value="{{ $b->kode }}" required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row mb-3">
+                                                                    <label class="col-sm-3 col-form-label">Nama</label>
+                                                                    <div class="col-sm-9">
+                                                                        <input type="text" name="nama" class="form-control" value="{{ $b->nama }}" required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row mb-3">
+                                                                    <label class="col-sm-3 col-form-label">Stok</label>
+                                                                    <div class="col-sm-9">
+                                                                        <input type="number" name="stok" class="form-control" value="{{ $b->stok }}" required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row mb-3">
+                                                                    <label class="col-sm-3 col-form-label">Satuan</label>
+                                                                    <div class="col-sm-9">
+                                                                        <input type="text" name="satuan" class="form-control" value="{{ $b->satuan }}" required>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row mb-3">
+                                                                    <label class="col-sm-3 col-form-label">Keterangan</label>
+                                                                    <div class="col-sm-9">
+                                                                        <textarea name="keterangan" class="form-control mb-2">{{ $b->keterangan }} </textarea>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="row mb-3">
+                                                                    <label class="col-sm-3 col-form-label">Foto</label>
+                                                                    <div class="col-sm-9">
+                                                                        <input type="file" name="foto" class="form-control" required>
+                                                                        @if($b->foto)
+                                                                            <img src="{{ asset('storage/' . $b->foto) }}" width="80">
+                                                                        @endif
+                                                                    </div>
+                                                                </div>                                                                
                                                             </div>
                                                             <div class="modal-footer">
                                                                 <button class="btn btn-primary">Simpan</button>

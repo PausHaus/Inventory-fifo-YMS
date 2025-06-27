@@ -14,7 +14,7 @@
 						</nav>
 					</div>
 					<div class="ms-auto">
-						<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah Divisi</button>
+						<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah</button>
 
                         <div class="modal fade" id="modalTambah" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog">
@@ -26,7 +26,12 @@
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                         </div>
                                         <div class="modal-body">
-                                            <input type="text" name="nama_divisi" class="form-control" placeholder="Nama Divisi" required>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Divisi</label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" name="nama_divisi" class="form-control" required>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="modal-footer">
                                             <button class="btn btn-primary" type="submit">Tambah</button>
@@ -86,8 +91,12 @@
                                                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                                                     </div>
                                                     <div class="modal-body">
-                                                        <input type="text" name="nama_divisi" class="form-control"
-                                                            value="{{ $item->nama_divisi }}" required>
+                                                        <div class="row mb-3">
+                                                            <label class="col-sm-3 col-form-label">Divisi</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" name="nama_divisi" class="form-control" value="{{ $item->nama_divisi }}" required>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button class="btn btn-primary" type="submit">Simpan</button>

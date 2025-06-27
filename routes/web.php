@@ -18,4 +18,5 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('divisi', DivisiController::class);
     Route::resource('pegawai', PegawaiController::class);
     Route::resource('barang', BarangController::class);
+    
 });

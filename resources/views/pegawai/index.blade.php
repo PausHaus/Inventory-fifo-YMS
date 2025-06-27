@@ -14,7 +14,7 @@
 						</nav>
 					</div>
 					<div class="ms-auto">
-						<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah Pegawai</button>
+						<button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah</button>
 
                         <!-- Modal Tambah -->
                         <div class="modal fade" id="modalTambah" tabindex="-1">
@@ -27,18 +27,53 @@
                                             <button class="btn-close" data-bs-dismiss="modal"></button>
                                         </div>
                                         <div class="modal-body">
-                                            <input type="text" name="nama" class="form-control mb-2" placeholder="Nama Pegawai" required>
-                                            <input type="text" name="nip" class="form-control mb-2" placeholder="NIP" required>
-                                            <input type="text" name="jabatan" class="form-control mb-2" placeholder="Jabatan">
-                                            <select name="divisi_id" class="form-control">
-                                                <option value="">Pilih Divisi</option>
-                                                @foreach ($divisi as $d)
-                                                    <option value="{{ $d->id }}">{{ $d->nama_divisi }}</option>
-                                                @endforeach
-                                            </select>
-                                            <input type="text" name="username" class="form-control mb-2" placeholder="Username" required>
-                                            <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
-                                            <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">NIP</label>
+                                                <div class="col-sm-9">
+                                                    <input type="number" name="nip" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Nama</label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" name="nama" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Jabatan</label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" name="jabatan" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Divisi</label>
+                                                <div class="col-sm-9">
+                                                    <select name="divisi_id" class="form-control">
+                                                        <option value="" disabled selected>Pilih Divisi</option>
+                                                        @foreach ($divisi as $d)
+                                                            <option value="{{ $d->id }}">{{ $d->nama_divisi }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Username</label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" name="username" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Email</label>
+                                                <div class="col-sm-9">
+                                                    <input type="email" name="email" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-3 col-form-label">Password</label>
+                                                <div class="col-sm-9">
+                                                    <input type="password" name="password" class="form-control" required>
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="modal-footer">
                                             <button class="btn btn-primary" type="submit">Tambah</button>
@@ -58,8 +93,8 @@
 							<table id="example" class="table table-striped table-bordered" style="width:100%">
 								<thead>
 									<tr>
-                                        <th>Nama</th>
                                         <th>NIP</th>
+                                        <th>Nama</th>
                                         <th>Jabatan</th>
                                         <th>Divisi</th>
                                         <th>Aksi</th>
@@ -68,8 +103,8 @@
 								<tbody>
                                     @foreach ($pegawai as $p)
                                     <tr>
-                                        <td>{{ $p->nama }}</td>
                                         <td>{{ $p->nip }}</td>
+                                        <td>{{ $p->nama }}</td>
                                         <td>{{ $p->jabatan }}</td>
                                         <td>{{ $p->divisi->nama_divisi ?? '-' }}</td>
                                         <td>
@@ -100,19 +135,54 @@
                                                         <button class="btn-close" data-bs-dismiss="modal"></button>
                                                     </div>
                                                     <div class="modal-body">
-                                                        <input type="text" name="nama" class="form-control mb-2" value="{{ $p->nama }}" required>
-                                                        <input type="text" name="nip" class="form-control mb-2" value="{{ $p->nip }}" required>
-                                                        <input type="text" name="jabatan" class="form-control mb-2" value="{{ $p->jabatan }}">
-                                                        <select name="divisi_id" class="form-control">
-                                                            @foreach ($divisi as $d)
-                                                                <option value="{{ $d->id }}" {{ $p->divisi_id == $d->id ? 'selected' : '' }}>
-                                                                    {{ $d->nama_divisi }}
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                        <input type="text" name="username" class="form-control mb-2" value="{{ $p->user->username }}" required>
-                                                        <input type="password" name="password" class="form-control mb-2" placeholder="Biarkan kosong jika tidak ingin mengubah password">
-
+                                                        <div class="row mb-3">
+                                                            <label class="col-sm-3 col-form-label">NIP</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="number" name="nip" class="form-control" value="{{ $p->nip }}" required>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-sm-3 col-form-label">Nama</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" name="nama" class="form-control" value="{{ $p->nama }}" required>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-sm-3 col-form-label">Jabatan</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" name="jabatan" class="form-control" value="{{ $p->jabatan }}" required>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-sm-3 col-form-label">Divisi</label>
+                                                            <div class="col-sm-9">
+                                                                <select name="divisi_id" class="form-control">
+                                                                    @foreach ($divisi as $d)
+                                                                        <option value="{{ $d->id }}" {{ $p->divisi_id == $d->id ? 'selected' : '' }}>
+                                                                            {{ $d->nama_divisi }}
+                                                                        </option>
+                                                                    @endforeach
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-sm-3 col-form-label">Username</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="text" name="username" class="form-control" value="{{ $p->user->username }}" required>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-sm-3 col-form-label">Email</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="email" name="email" class="form-control" value="{{ $p->user->email }}" required>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <label class="col-sm-3 col-form-label">Password</label>
+                                                            <div class="col-sm-9">
+                                                                <input type="password" name="password" class="form-control" placeholder="Biarkan kosong jika tidak ingin mengubah password">
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button class="btn btn-primary" type="submit">Simpan</button>
