@@ -78,6 +78,13 @@
 						<div class="menu-title">Barang</div>
 					</a>
 				</li>
+				 <li>
+					<a href="/barang-masuk">
+						<div class="parent-icon"><i class='bx bx-barcode-reader'></i>
+						</div>
+						<div class="menu-title">Barang Masuk</div>
+					</a>
+				</li>
                 <li>
 					<a href="/peminjaman">
 						<div class="parent-icon"><i class='bx bx-book-alt'></i>
