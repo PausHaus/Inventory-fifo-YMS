@@ -47,4 +47,22 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Relasi ke pegawai
+    public function pegawai()
+    {
+        return $this->hasOne(Pegawai::class);
+    }
+
+    // Cek apakah user adalah manajer
+    public function isManajer()
+    {
+        return $this->role === 'manajer';
+    }
+
+    // Cek apakah user adalah pegawai
+    public function isPegawai()
+    {
+        return $this->role === 'pegawai';
+    }
 }

@@ -6,6 +6,8 @@ use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DivisiController;
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\PeminjamanController;
+use App\Http\Controllers\ValidasiPeminjamanController;
 use App\Models\Pegawai;
 use Illuminate\Support\Facades\Route;
 
@@ -20,5 +22,14 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('pegawai', PegawaiController::class);
     Route::resource('barang', BarangController::class);
     Route::resource('barang-masuk', BarangMasukController::class);
-    
+    Route::resource('peminjaman', PeminjamanController::class);
+
+    Route::prefix('validasi-peminjaman')->group(function () {
+        Route::get('/', [ValidasiPeminjamanController::class, 'index'])->name('validasi-peminjaman.index');
+        Route::post('/acc/{id}', [ValidasiPeminjamanController::class, 'acc'])->name('validasi-peminjaman.acc');
+        Route::post('/tolak/{id}', [ValidasiPeminjamanController::class, 'tolak'])->name('validasi-peminjaman.tolak');
+    });
+    Route::get('/peminjaman/export/excel', [PeminjamanController::class, 'exportExcel'])->name('peminjaman.export.excel');
+    Route::get('/peminjaman/export/pdf', [PeminjamanController::class, 'exportPdf'])->name('peminjaman.export.pdf');
+
 });

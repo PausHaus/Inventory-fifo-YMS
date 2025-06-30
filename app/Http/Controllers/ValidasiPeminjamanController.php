@@ -15,7 +15,7 @@ class ValidasiPeminjamanController extends Controller
     public function index()
     {
         $pengajuan = Peminjaman::with('detail.barang', 'pegawai')
-            ->where('status', 'pending')
+            // ->where('status', 'pending')
             ->orderBy('tanggal', 'desc')
             ->get();
 

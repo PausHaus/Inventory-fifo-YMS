@@ -85,13 +85,23 @@
 						<div class="menu-title">Barang Masuk</div>
 					</a>
 				</li>
-                <li>
-					<a href="/peminjaman">
-						<div class="parent-icon"><i class='bx bx-book-alt'></i>
-						</div>
-						<div class="menu-title">Peminjaman</div>
-					</a>
-				</li>
+				@if (auth()->user()->role == 'pegawai')
+					<li>
+						<a href="/peminjaman">
+							<div class="parent-icon"><i class='bx bx-book-alt'></i>
+							</div>
+							<div class="menu-title">Pengajuan Peminjaman</div>
+						</a>
+					</li>
+				@else
+					<li>
+						<a href="/validasi-peminjaman">
+							<div class="parent-icon"><i class='bx bx-book-alt'></i>
+							</div>
+							<div class="menu-title">Validasi Peminjaman</div>
+						</a>
+					</li>
+				@endif
 			</ul>
 			<!--end navigation-->
 		</div>
