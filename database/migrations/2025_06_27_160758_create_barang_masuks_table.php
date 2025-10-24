@@ -12,12 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('barang_masuks', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('barang_id')->constrained('barang')->onDelete('cascade');
-            $table->integer('jumlah');
+            $table->string('kode_barang_masuk', 50)->primary(); // Auto-generate format IN{DDMMYYYY}-{sequence}
+            $table->string('barang_id', 20)->index(); // Reference ke kode_barang
+            $table->foreign('barang_id')->references('kode_barang')->on('barangs')->onDelete('cascade');
+            $table->foreignId('supplier_id')->nullable()->constrained('suppliers', 'id_supplier')->onDelete('set null');
             $table->date('tanggal_masuk');
+            $table->integer('jumlah_masuk'); // jumlah barang masuk
+            $table->integer('sisa')->default(0); // sisa stok untuk FIFO tracking
+            $table->string('keterangan', 150)->nullable(); // keterangan barang masuk
             $table->timestamps();
         });
+
+
     }
 
     /**

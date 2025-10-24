@@ -48,10 +48,10 @@ class User extends Authenticatable
         ];
     }
 
-    // Relasi ke pegawai
-    public function pegawai()
+    // Cek apakah user adalah admin
+    public function isAdmin()
     {
-        return $this->hasOne(Pegawai::class);
+        return $this->role === 'admin';
     }
 
     // Cek apakah user adalah manajer
@@ -60,9 +60,45 @@ class User extends Authenticatable
         return $this->role === 'manajer';
     }
 
-    // Cek apakah user adalah pegawai
-    public function isPegawai()
+    // Cek apakah user adalah sales
+    public function isSales()
     {
-        return $this->role === 'pegawai';
+        return $this->role === 'sales';
+    }
+
+    // Cek apakah user memiliki akses admin (hanya admin)
+    public function hasAdminAccess()
+    {
+        return $this->isAdmin();
+    }
+
+    // Cek apakah user memiliki akses manager (admin atau manajer)
+    public function hasManagerAccess()
+    {
+        return $this->isAdmin() || $this->isManajer();
+    }
+
+    // Cek apakah user memiliki akses sales (admin, manajer, atau sales)
+    public function hasSalesAccess()
+    {
+        return $this->isAdmin() || $this->isManajer() || $this->isSales();
+    }
+
+    // 🔗 Relasi ke Pelanggan (User sebagai sales)
+    public function pelanggans()
+    {
+        return $this->hasMany(Pelanggan::class);
+    }
+
+    // 🔗 Relasi ke BarangKeluar (User yang mengeluarkan barang)
+    public function barangKeluars()
+    {
+        return $this->hasMany(BarangKeluar::class);
+    }
+
+    // Helper method untuk mendapatkan format nama dengan role
+    public function getNameWithRole()
+    {
+        return $this->name . ' (' . ucfirst($this->role) . ')';
     }
 }

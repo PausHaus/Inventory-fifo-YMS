@@ -88,6 +88,15 @@
 												</div>
 											</div>
 											
+											<div class="col-12">
+												<div class="text-center">
+													<br>
+													<p class="mb-0">Belum memiliki akun? 
+														<a href="{{ route('register') }}" class="text-primary">silahkan daftar</a>
+													</p>
+												</div>
+											</div>
+											
 										</form>
 									</div>
 

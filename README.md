@@ -1,61 +1,151 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📦 Inventory FIFO System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem manajemen inventori menggunakan metode FIFO (First In, First Out) yang dibangun dengan Laravel. Aplikasi ini memungkinkan pengelolaan stok barang dengan prinsip FIFO untuk memastikan barang yang masuk pertama kali akan keluar terlebih dahulu.
 
-## About Laravel
+## 🚀 Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Manajemen Barang**: CRUD barang dengan informasi lengkap
+- **Barang Masuk**: Pencatatan barang masuk dengan batch tracking
+- **Barang Keluar**: Pengeluaran barang otomatis menggunakan metode FIFO
+- **Manajemen Supplier**: Kelola data supplier
+- **Manajemen Pelanggan**: Kelola data pelanggan
+- **Laporan Stok**: Monitoring stok real-time
+- **User Management**: Sistem autentikasi dan otorisasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Teknologi yang Digunakan
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend**: Laravel 11.x
+- **Database**: MySQL
+- **Frontend**: Blade Templates, Bootstrap
+- **Authentication**: Laravel Breeze
+- **Export**: Laravel Excel
 
-## Learning Laravel
+## 📋 Persyaratan Sistem
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP >= 8.2
+- Composer
+- MySQL >= 8.0
+- Node.js & NPM
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## 🔧 Instalasi
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Clone Repository
+```bash
+git clone https://github.com/username/inventoryfiforidho.git
+cd inventoryfiforidho
+```
 
-## Laravel Sponsors
+### 2. Install Dependencies
+```bash
+composer install
+npm install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 3. Environment Setup
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-### Premium Partners
+### 4. Database Configuration
+Edit file `.env` dan sesuaikan konfigurasi database:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=inventoryfifoyms
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 5. Database Migration & Seeding
+```bash
+php artisan migrate
+php artisan db:seed
+```
 
-## Contributing
+### 6. Build Assets
+```bash
+npm run dev
+# atau untuk production
+npm run build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 7. Start Development Server
+```bash
+php artisan serve
+```
 
-## Code of Conduct
+Aplikasi akan berjalan di `http://localhost:8000`
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 👤 Default Login
 
-## Security Vulnerabilities
+Setelah menjalankan seeder, gunakan akun berikut untuk login:
+- **Email**: admin@example.com
+- **Password**: password
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 📱 Cara Penggunaan
 
-## License
+### Manajemen Barang
+1. Login ke sistem
+2. Navigasi ke menu "Barang"
+3. Tambah, edit, atau hapus data barang
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Barang Masuk
+1. Pilih menu "Barang Masuk"
+2. Pilih supplier dan barang
+3. Masukkan jumlah dan tanggal masuk
+4. Sistem akan mencatat batch secara otomatis
+
+### Barang Keluar
+1. Pilih menu "Barang Keluar"
+2. Pilih pelanggan dan barang
+3. Masukkan jumlah keluar
+4. Sistem akan mengeluarkan stock menggunakan metode FIFO
+
+## 🚀 Deployment
+
+### Deployment ke Hosting Shared
+1. Upload semua file kecuali folder `public`
+2. Upload isi folder `public` ke document root
+3. Edit file `index.php` di document root untuk path yang benar
+4. Buat database dan import file `inventorylifo.sql`
+5. Konfigurasi file `.env` sesuai hosting
+
+### Deployment ke VPS
+1. Clone repository
+2. Install dependencies
+3. Setup web server (Apache/Nginx)
+4. Konfigurasi SSL certificate
+5. Setup database
+6. Jalankan migration dan seeder
+
+## 🤝 Kontribusi
+
+1. Fork repository ini
+2. Buat branch fitur baru (`git checkout -b fitur-baru`)
+3. Commit perubahan (`git commit -am 'Tambah fitur baru'`)
+4. Push ke branch (`git push origin fitur-baru`)
+5. Buat Pull Request
+
+## 📞 Support
+
+Jika Anda mengalami masalah atau memiliki pertanyaan, silakan:
+1. Buat issue di GitHub repository
+2. Contact developer: [email]
+
+## 📄 Lisensi
+
+Project ini menggunakan lisensi [MIT License](LICENSE).
+
+## 📈 Roadmap
+
+- [ ] API REST untuk mobile app
+- [ ] Dashboard analytics
+- [ ] Notifikasi stok minimum
+- [ ] Multi-warehouse support
+- [ ] Barcode scanning
+
+---
+
+Dibuat dengan ❤️ menggunakan Laravel
